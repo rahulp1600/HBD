@@ -158,7 +158,7 @@ export const AishuuGallery: React.FC = () => {
     if (!draggingRef.current || focusedIndex !== null) return;
     const dx = e.clientX - lastPointerRef.current.x;
     const dy = e.clientY - lastPointerRef.current.y;
-    if (Math.abs(dx) + Math.abs(dy) > 3) {
+    if (Math.abs(dx) + Math.abs(dy) > 12) {
       dragMovedRef.current = true;
     }
     lastPointerRef.current = { x: e.clientX, y: e.clientY };
@@ -176,8 +176,12 @@ export const AishuuGallery: React.FC = () => {
     draggingRef.current = false;
   };
 
-  const handleCardClick = (idx: number) => {
-    if (dragMovedRef.current) return;
+  const handleCardClick = (e: React.MouseEvent, idx: number) => {
+    e.stopPropagation();
+    if (dragMovedRef.current) {
+      dragMovedRef.current = false;
+      return;
+    }
     setFocusedIndex(idx);
   };
 
@@ -381,10 +385,18 @@ export const AishuuGallery: React.FC = () => {
                       opacity: (isMobile ? slot.mz : slot.dz) < -40 ? 0.82 : 1,
                     };
 
+              const zVal = isMobile ? slot.mz : slot.dz;
+              const explicitZIndex =
+                mode === 'space' ? 20 + Math.round(zVal / 10) : 20 + Math.round(Math.cos(angleRad) * 10);
+
               return (
                 <motion.div
                   key={photo.id}
-                  style={{ transformStyle: 'preserve-3d' }}
+                  style={{
+                    transformStyle: 'preserve-3d',
+                    zIndex: explicitZIndex,
+                    pointerEvents: 'auto',
+                  }}
                   initial={false}
                   animate={targetTransform}
                   transition={{
@@ -397,7 +409,7 @@ export const AishuuGallery: React.FC = () => {
                 >
                   <motion.button
                     type="button"
-                    onClick={() => handleCardClick(idx)}
+                    onClick={(e) => handleCardClick(e, idx)}
                     aria-label={`Open ${photo.alt}`}
                     animate={
                       shouldReduceMotion || mode === 'orbit'
@@ -412,7 +424,7 @@ export const AishuuGallery: React.FC = () => {
                     }}
                     whileHover={{ scale: 1.09 }}
                     whileTap={{ scale: 0.96 }}
-                    className="group relative w-[132px] sm:w-[192px] p-2 sm:p-2.5 pb-6 sm:pb-7 rounded-md bg-[#faf5ef] shadow-[0_26px_60px_rgba(0,0,0,0.72)] ring-1 ring-amber-200/40 hover:ring-amber-300/90 hover:shadow-[0_30px_70px_rgba(0,0,0,0.85),0_0_40px_rgba(251,191,36,0.3)] transition-shadow focus:outline-none"
+                    className="group relative w-[132px] sm:w-[192px] p-2 sm:p-2.5 pb-6 sm:pb-7 rounded-md bg-[#faf5ef] shadow-[0_26px_60px_rgba(0,0,0,0.72)] ring-1 ring-amber-200/40 hover:ring-amber-300/90 hover:shadow-[0_30px_70px_rgba(0,0,0,0.85),0_0_40px_rgba(251,191,36,0.3)] transition-shadow focus:outline-none cursor-pointer pointer-events-auto"
                   >
                     <div className="w-full aspect-[3/4] overflow-hidden rounded-[3px] bg-stone-900">
                       <img
@@ -432,8 +444,27 @@ export const AishuuGallery: React.FC = () => {
           </div>
         </motion.div>
 
+        {/* Quick-pick 5-photo strip so ANY photo is 1 tap away in both 3D Space & Orbit Ring */}
+        <div className="mt-4 flex items-center justify-center gap-2 sm:gap-2.5">
+          {photos.map((photo, idx) => (
+            <button
+              key={`pick-${photo.id}`}
+              type="button"
+              onClick={() => setFocusedIndex(idx)}
+              aria-label={`Open photo ${idx + 1}: ${photo.alt}`}
+              className="w-11 h-14 sm:w-12 sm:h-16 rounded-md overflow-hidden border border-amber-200/30 hover:border-amber-300 opacity-75 hover:opacity-100 hover:scale-105 transition active:scale-95 shadow-md focus:outline-none"
+            >
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                className="w-full h-full object-cover object-top"
+              />
+            </button>
+          ))}
+        </div>
+
         {/* Hint */}
-        <p className="mt-2 text-center font-display text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-amber-200/65">
+        <p className="mt-3 text-center font-display text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-amber-200/65">
           {mode === 'orbit'
             ? 'Swipe horizontally to spin  •  Tap any photo to open & flip'
             : AISHUU_GALLERY.hint}

@@ -36,11 +36,11 @@ export const STRANGER_THINGS_CONTENT = {
   eyebrow: 'Hawkins  •  School Memories',
   title: 'The Ones We Never Forgot',
   subtitle:
-    'A trip back to the hallways, the inside jokes, and the moments that made college feel like a show worth rewatching.',
+    'A trip back to the hallways, the inside jokes, and the moments that made school feel like a show worth rewatching.',
   maxBeats: [
     {
       id: 'max-intro',
-      tag: 'Track 01  •  Max Mayfield',
+      tag: 'Max Mayfield',
       character: 'Max',
       imageSrc: '/images/max-smile.png',
       imageAlt: 'Max Mayfield smiling warmly',
@@ -59,7 +59,7 @@ export const STRANGER_THINGS_CONTENT = {
     },
     {
       id: 'max-laugh',
-      tag: 'Track 02  •  Max Mayfield',
+      tag: 'Max Mayfield',
       character: 'Max',
       imageSrc: '/images/max-icecream.png',
       imageAlt: 'Max Mayfield laughing with an ice cream cone',
@@ -80,7 +80,7 @@ export const STRANGER_THINGS_CONTENT = {
   steveBeats: [
     {
       id: 'steve-intro',
-      tag: 'Track 03  •  Steve Harrington',
+      tag: 'Steve Harrington',
       character: 'Steve',
       mediaType: 'video',
       mediaSrc: '/videos/steve-intro.mp4',
@@ -99,7 +99,7 @@ export const STRANGER_THINGS_CONTENT = {
     },
     {
       id: 'steve-car',
-      tag: 'Track 04  •  Steve Harrington',
+      tag: 'Steve Harrington',
       character: 'Steve',
       mediaType: 'image',
       mediaSrc: '/images/steve-car.jpg',
